@@ -1,8 +1,8 @@
-# Agent Orchestra Local LLM Router
+# Conveyancing Automation System
 
-**Production-grade agent orchestration with intelligent local-first model routing.**
+**Memory-enhanced legal conveyance automation with intelligent document processing and compliance validation.**
 
-This repository transforms the original Agent-orchestra-planner into a cost-effective, privacy-focused system that automatically selects the best model for each task - prioritizing local models while maintaining cloud fallback capabilities.
+A production-grade system that transforms real estate legal conveyancing through persistent memory integration, intelligent agent orchestration, and automated compliance checking.
 
 ---
 
@@ -10,81 +10,73 @@ This repository transforms the original Agent-orchestra-planner into a cost-effe
 
 ### Prerequisites
 
-1. **Local Models (Recommended)**: Install Ollama
+1. **Mem0 Platform Account**: Get API key from [Mem0 Dashboard](https://app.mem0.ai/dashboard/api-keys)
+2. **Python Environment**: Python 3.11+
+3. **Docker & Docker Compose**: For containerized deployment
+
+### Installation
+
+1. **Clone Repository**:
 
    ```bash
-   # Install Ollama
-   curl -fsSL https://ollama.ai/install.sh | sh
-   
-   # Pull some models
-   ollama pull llama3-8b-instruct
-   ollama pull qwen2.5-3b-instruct
+   git clone https://github.com/stackconsult/conveyancing-automation-system.git
+   cd conveyancing-automation-system
    ```
 
-2. **Python Environment**: Python 3.11+
+2. **Environment Setup**:
+
+   ```bash
+   cp .env.memory_enhanced.example .env
+   # Edit .env with your API keys and configuration
+   ```
+
+3. **Docker Deployment** (Recommended):
+
+   ```bash
+   docker-compose -f docker-compose.memory_enhanced.yml up -d
+   ```
+
+4. **Local Development**:
 
    ```bash
    python -m venv venv
    source venv/bin/activate
-   pip install -r requirements.txt
-   ```
-
-### Installation
-
-1. **Clone and Setup**:
-
-   ```bash
-   git clone <repo-url>
-   cd agent-orchestra-local-llm-router
-   cp q-and-a-orchestra-agent/.env.example q-and-a-orchestra-agent/.env
-   ```
-
-2. **Configure Environment**:
-
-   ```bash
-   # Edit .env file
-   MODEL_ROUTING_MODE=local-preferred
-   OLLAMA_BASE_URL=http://localhost:11434
-   # Optional cloud keys for fallback
-   ANTHROPIC_API_KEY=your_key_here
-   ```
-
-3. **Start the Service**:
-
-   ```bash
-   cd q-and-a-orchestra-agent
-   python main_updated.py
+   pip install -r requirements_memory_enhanced.txt
+   python main_memory_enhanced.py
    ```
 
 ---
 
-## 💡 What This Does
+## 🎯 What This Does
 
-### 🎯 Core Capabilities
+### Core Capabilities
 
-#### 1️⃣ Intelligent Model Routing
+#### 1️⃣ Memory-Enhanced Document Processing
 
-Automatically selects the best model for each task based on:
+Automatically analyzes legal documents with contextual memory:
 
-- **Task requirements** (QA, planning, coding, etc.)
-- **Cost preferences** (local-first, balanced, performance)
-- **Context size** and **capability needs**
-- **Budget constraints** and **usage patterns**
+- **Document Type Recognition** - Purchase agreements, deeds, disclosures
+- **Key Term Extraction** - Parties, prices, dates, contingencies
+- **Legal Precedent Integration** - Relevant case law and statutes
+- **Compliance Checking** - Real-time regulatory validation
 
-#### 2️⃣ Multi-Provider Support
+#### 2️⃣ Intelligent Compliance Validation
 
-Seamlessly works with:
+Automated compliance checking with jurisdiction-specific rules:
 
-- **Local Models**: Ollama (Llama, Qwen, Mistral, etc.)
-- **Cloud Models**: Anthropic Claude, OpenAI GPT, Moonshot, etc.
-- **Generic OpenAI-compatible APIs**: Custom endpoints
+- **Multi-Jurisdiction Support** - Texas, California, New York, Florida, Illinois
+- **Regulatory Requirements** - State-specific disclosure and filing rules
+- **Risk Assessment** - Legal and financial risk identification
+- **Audit Trail Generation** - Complete compliance documentation
 
-#### 3️⃣ Cost-Aware Orchestration
+#### 3️⃣ Case Management with Memory
 
-- **Local-first routing** to minimize costs
-- **Budget tracking** and spending limits
-- **Usage analytics** and cost optimization
-- **Dry-run mode** for planning without execution
+Persistent memory for complete case lifecycle:
+
+- **Client Preference Tracking** - Communication and scheduling preferences
+- **Stakeholder Coordination** - Agent, lender, title company interactions
+- **Process Workflow Management** - Step-by-step conveyancing procedures
+- **Historical Context** - Previous cases and precedent analysis
 
 ---
 
@@ -92,404 +84,426 @@ Seamlessly works with:
 
 ### Basic Pattern
 
-1. **Describe what you need** (be specific about your stack)
-2. **Claude plans the approach** (shows architecture, confirms direction)
-3. **Claude builds it** (creates files, writes code, adds tests)
-4. **You iterate** (refine, add features, adjust)
+1. **Submit Case Data** - Property details, parties, jurisdiction
+2. **Upload Documents** - Purchase agreements, disclosures, title reports
+3. **Automatic Processing** - Document analysis and compliance validation
+4. **Review Results** - Memory-enhanced insights and recommendations
+5. **Complete Transaction** - Coordinated closing with all stakeholders
 
-### Example Conversations
+### Example Usage
 
-#### Building a Multi-Agent System
+```python
+# Process a conveyancing case
+case_data = {
+    "case_id": "case_12345",
+    "client_id": "client_67890",
+    "property_address": "123 Main Street, Austin, TX",
+    "jurisdiction": "texas",
+    "transaction_type": "residential_sale",
+    "documents": [
+        {
+            "name": "Purchase Agreement",
+            "content": "Purchase agreement content..."
+        }
+    ]
+}
 
-```
-You: I need a continuous deployment system with multiple agents:
-     - Code checker validates commits
-     - Test runner executes test suites
-     - Deployer pushes to staging
-     - Monitor watches for errors
-     My stack: Python, GitHub Actions, GCP, MCP for tool access
-
-Claude: I'll build a 4-agent orchestration system. Here's the architecture:
-        [shows agent topology, message flow, MCP integration]
-        
-        Starting with:
-        1. Agent role definitions
-        2. Message schemas  
-        3. Implementation code
-        4. Safety mechanisms
-        
-        Sound good?
-
-You: Yes, but add approval gates for production deploys
-
-Claude: [creates complete system with approval gates]
+# Process with memory enhancement
+results = await orchestrator.process_conveyancing_case(case_data)
 ```
 
-#### Creating a Full-Stack App
+### CLI Commands
 
-```
-You: Build a workflow automation dashboard:
-     - Frontend: Electron app with React
-     - Backend: Python FastAPI
-     - Database: Postgres on Neon
-     - Features: Create workflows, view execution history, real-time logs
+```bash
+# Process a case
+python main_memory_enhanced.py process request.json
 
-Claude: I'll create a complete 3-tier app. Structure:
-        - Frontend: Electron + React + TypeScript
-        - Backend: FastAPI with 11 REST endpoints + WebSocket
-        - Database: 9 tables with proper indexes
-        
-        I'll include:
-        - JWT authentication
-        - Real-time updates via WebSocket
-        - Database migrations
-        - Docker deployment
-        
-        Proceed?
+# Search case memories
+python main_memory_enhanced.py search case_12345 "client request"
 
-You: Yes, and add support for multiple LLM providers
+# Get jurisdiction requirements
+python main_memory_enhanced.py jurisdiction texas
 
-Claude: [creates complete app with Claude + OpenAI integration]
-```
+# Run system tests
+python main_memory_enhanced.py test
 
-#### Refactoring Messy Code
-
-```
-You: This planner.py has no error handling and the executor.py crashes 
-     constantly. Also need CI/CD and proper secrets management.
-
-Claude: I'll refactor both files and add operational infrastructure:
-        
-        Improvements:
-        1. planner.py - retry logic, circuit breaker, validation
-        2. executor.py - timeout management, metrics, resource cleanup
-        3. CI/CD pipeline - testing, security scanning, canary deployment
-        4. Secrets - AWS Secrets Manager + Vault support
-        5. Migration plan - 7 weeks with rollback procedures
-        
-        Each phase has rollback capability. Start?
-
-You: Yes, show me the refactored planner first
-
-Claude: [shows improved planner with comprehensive error handling]
+# Check system status
+python main_memory_enhanced.py status
 ```
 
 ---
 
-## 🎨 Advanced Features
+## 🏗️ Architecture
 
-### Dry-Run Mode
-
-Preview plans before execution:
+### Memory Categories
 
 ```
-You: Show me what deploying to production would do, but don't execute yet
-
-Claude: [generates complete plan with steps, timing, costs, risks]
+memory/
+├── legal_knowledge/     # Property laws, regulations, precedents
+├── document_templates/  # Legal contracts, forms, standard documents
+├── process_workflows/   # Conveyancing procedures, compliance checklists
+├── stakeholder_data/    # Client preferences, agent coordination
+├── risk_factors/        # Legal/financial risks, mitigation strategies
+├── compliance_rules/    # Regulatory requirements, validation rules
+└── market_data/         # Property values, trends, analytics
 ```
 
-### Cost Awareness
+### Agent System
 
-Track and estimate cloud costs:
+- **Document Analysis Agent** - Memory-enhanced document processing
+- **Compliance Agent** - Regulatory validation with context
+- **Coordination Agent** - Multi-party workflow management
+- **Risk Assessment Agent** - Legal/financial risk evaluation
+- **Communication Agent** - Stakeholder notification system
 
+### Memory Integration
+
+- **Contextual Memory Loading** - Relevant memories based on case context
+- **Persistent Storage** - All interactions stored for future reference
+- **Intelligent Search** - Contextual memory retrieval with filtering
+- **Version Control** - Complete audit trail of all changes
+
+---
+
+## 🛠 Technology Stack
+
+### Core Technologies
+
+- **Backend**: Python 3.11+, FastAPI, asyncio
+- **Memory**: Mem0 Platform with persistent storage
+- **Database**: PostgreSQL with Redis caching
+- **Containerization**: Docker, Docker Compose
+- **Monitoring**: Prometheus, Grafana, structured logging
+
+### AI/LLM Integration
+
+- **Local Models**: Ollama (Llama, Qwen, Mistral)
+- **Cloud Models**: OpenAI GPT, Anthropic Claude
+- **Model Routing**: Intelligent local-first selection
+- **Cost Management**: Budget tracking and optimization
+
+### Document Processing
+
+- **PDF Processing**: PyPDF2, pdfplumber
+- **Document Parsing**: python-docx, pytesseract
+- **Text Analysis**: spaCy, NLTK, scikit-learn
+- **Template Matching**: Custom legal document patterns
+
+---
+
+## 📋 Supported Jurisdictions
+
+### Currently Supported
+
+- **Texas** - Complete residential and commercial conveyancing
+- **California** - Residential property transactions
+- **New York** - Real property transfer procedures
+- **Florida** - Residential conveyancing workflows
+- **Illinois** - Property transfer compliance
+
+### Adding New Jurisdictions
+
+1. **Create Memory Category**:
+
+   ```python
+   await memory_manager.add_case_memory(
+       case_id="jurisdiction_setup",
+       content="Jurisdiction-specific rules and requirements",
+       metadata={"jurisdiction": "new_state", "category": "compliance_rules"}
+   )
+   ```
+
+2. **Define Compliance Rules**:
+
+   ```python
+   compliance_rules = {
+       "disclosure_requirements": [...],
+       "filing_procedures": [...],
+       "timeline_requirements": [...]
+   }
+   ```
+
+---
+
+## 🔧 Configuration
+
+### Environment Variables
+
+```bash
+# Memory System
+MEM0_API_KEY=your_mem0_api_key
+CONVEYANCING_PROJECT_ID=conveyancing_automation
+
+# LLM Providers
+OPENAI_API_KEY=your_openai_key
+ANTHROPIC_API_KEY=your_anthropic_key
+OLLAMA_BASE_URL=http://localhost:11434
+
+# Database
+DATABASE_URL=postgresql://user:pass@localhost:5432/conveyancing
+REDIS_URL=redis://localhost:6379/0
+
+# Application
+ENVIRONMENT=production
+LOG_LEVEL=INFO
+PORT=8000
 ```
-You: What will this system cost to run?
 
-Claude: Estimated monthly costs:
-        - Cloud Run: $2.50/day ($75/month)
-        - Database: $15/month
-        - LLM calls: ~$50/month (1000 requests)
-        Total: ~$140/month
-```
+### Memory Configuration
 
-### Multi-Turn Context
-
-Build iteratively without repeating yourself:
-
-```
-You: Add error handling to the planner
-
-Claude: [adds error handling]
-
-You: Now add metrics collection
-
-Claude: [adds metrics, remembers context from earlier changes]
-
-You: Update the README to document these features
-
-Claude: [updates README based on all previous changes]
+```python
+# Memory categories setup
+memory_config = {
+    "legal_knowledge_categories": [
+        "property_laws", "contract_law", "compliance_frameworks"
+    ],
+    "document_template_categories": [
+        "purchase_agreements", "deed_templates", "disclosure_forms"
+    ],
+    "compliance_categories": [
+        "regulatory_requirements", "validation_rules", "audit_requirements"
+    ]
+}
 ```
 
 ---
 
-## 🛠 Technology Support
+## � Monitoring & Observability
 
-### What This Skill Works Best With
+### Health Checks
 
-**Languages:**
+```bash
+# System health
+curl http://localhost:8000/health
 
-- Python (FastAPI, asyncio, Pydantic)
-- TypeScript/JavaScript (React, Node.js, Electron)
-- SQL (Postgres, MySQL)
+# Memory system status
+curl http://localhost:8000/api/memory/status
 
-**Frontends:**
+# Agent performance
+curl http://localhost:8000/api/agents/metrics
+```
 
-- React + TypeScript
-- Electron for desktop apps
-- Tailwind CSS, shadcn/ui
+### Metrics Available
 
-**Backends:**
+- **Memory Operations** - Search, add, update performance
+- **Document Processing** - Analysis time and accuracy
+- **Compliance Validation** - Check results and processing time
+- **Case Processing** - End-to-end completion rates
+- **System Performance** - Resource utilization and error rates
 
-- FastAPI (primary)
-- Express, Next.js
-- WebSocket support
+### Monitoring Stack
 
-**Databases:**
-
-- Postgres (Neon, Supabase, self-hosted)
-- JSONB, indexes, migrations
-- Alembic, TypeORM
-
-**Cloud/Platforms:**
-
-- GCP (Cloud Run, Vertex AI)
-- AWS (Lambda, Secrets Manager)
-- Docker, Kubernetes
-
-**AI/LLM:**
-
-- Anthropic Claude
-- OpenAI GPT
-- Google Vertex AI/Gemini
-- MCP server integration
+- **Prometheus** - Metrics collection and storage
+- **Grafana** - Visualization and alerting
+- **Structured Logging** - JSON logs with correlation IDs
+- **Health Checks** - Service availability monitoring
 
 ---
 
-## 📋 Best Practices
+## 🧪 Testing
 
-### Get Better Results
+### Run Tests
 
-**Do:**
+```bash
+# Unit tests
+pytest tests/unit/
 
-- ✅ Specify your exact stack upfront
-- ✅ Share constraints (timeline, budget, must-haves)
-- ✅ Build incrementally (MVP → features → polish)
-- ✅ Ask for explanations of architecture decisions
-- ✅ Request dry-run for high-stakes operations
+# Integration tests
+pytest tests/integration/
 
-**Don't:**
+# Memory system tests
+python memory/testing_strategies/memory_test_suite.py
 
-- ❌ Use vague descriptions ("build an app")
-- ❌ Mix unrelated requests in one message
-- ❌ Expect perfection on first attempt (iterate!)
-- ❌ Skip validation of critical operations
+# Performance tests
+pytest tests/performance/
+```
 
-### Example: Specific vs Vague
+### Test Coverage
 
-**Vague:**
-> "Build me a chatbot"
-
-**Specific:**
-> "Build a customer support chatbot using FastAPI backend with Claude API, React frontend, Postgres for conversation history. Needs JWT auth and should handle 100 concurrent users."
-
-The specific version will get you production-ready code immediately.
+- **Memory Integration** - 95%+ coverage target
+- **Agent Functionality** - Document analysis and compliance validation
+- **API Endpoints** - REST API and WebSocket connections
+- **Error Handling** - Exception scenarios and recovery
+- **Performance** - Load testing and optimization validation
 
 ---
 
-## 🔍 What Gets Created
+## � Deployment
 
-### For Multi-Agent Systems
+### Production Deployment
 
-- Agent implementation files (Python classes)
-- Message schema definitions (Pydantic)
-- Orchestrator/router code
-- MCP integration clients
-- Safety mechanisms (approval gates, kill switch)
-- Observability (logging, metrics)
-- Database schemas for state
-- Deployment configs
+```bash
+# Deploy with Docker Compose
+docker-compose -f docker-compose.memory_enhanced.yml up -d
 
-### For Full-Stack Apps
+# Scale services
+docker-compose -f docker-compose.memory_enhanced.yml up -d --scale conveyancing-app=3
 
-- Complete folder structure
-- Frontend components (React + TS)
-- Backend API routes (FastAPI)
-- Database models and migrations
-- Authentication/authorization
-- Real-time features (WebSocket)
-- Docker/K8s configs
-- README with setup instructions
+# Monitor deployment
+docker-compose -f docker-compose.memory_enhanced.yml logs -f
+```
 
-### For Refactoring/Hardening
+### Environment Setup
 
-- Refactored code files
-- Error handling (exceptions, retries, circuit breakers)
-- Logging infrastructure (structured, correlation IDs)
-- CI/CD pipeline (GitHub Actions, GitLab CI)
-- Secrets management (AWS, Vault)
-- Migration plan with rollback
-- Monitoring/alerting setup
+1. **Production Environment**:
+
+   ```bash
+   ENVIRONMENT=production
+   DEBUG=false
+   LOG_LEVEL=INFO
+   ```
+
+2. **Security Configuration**:
+
+   ```bash
+   SECRET_KEY=your_production_secret
+   JWT_SECRET_KEY=your_jwt_secret
+   SSL_CERT_PATH=/path/to/cert.pem
+   ```
+
+3. **Database Setup**:
+
+   ```bash
+   POSTGRES_PASSWORD=secure_password
+   DATABASE_URL=postgresql://conveyancing:password@postgres:5432/conveyancing
+   ```
 
 ---
 
-## 🎯 When to Use This Skill
+## 🔒 Security & Compliance
 
-### Perfect For
+### Data Protection
 
-- Building multi-agent automation systems
-- Creating full-stack web/desktop applications
-- Refactoring legacy code for production
-- Adding CI/CD and observability
-- Implementing secrets management
-- Setting up monitoring and alerting
-- Designing resilient distributed systems
-- MCP server integration
+- **Client Confidentiality** - Encrypted memory storage
+- **Audit Trails** - Complete transaction logging
+- **Access Controls** - Role-based permissions
+- **Data Retention** - Configurable retention policies
 
-### Not Ideal For
+### Legal Compliance
 
-- Pure data science/ML training
-- Mobile app development (iOS/Android)
-- Game development
-- Hardware/embedded systems
-- Low-level systems programming
+- **Regulatory Requirements** - Built-in compliance checking
+- **Jurisdiction Rules** - Location-specific enforcement
+- **Document Security** - Encrypted storage and transmission
+- **Privacy Standards** - GDPR/CCPA ready implementation
 
----
+### Security Features
 
-## 💬 Tips & Tricks
-
-### Iterative Development
-
-Start small, build up:
-
-```
-1. "Create the core agent architecture"
-2. "Add error handling and retries"
-3. "Now add observability"
-4. "Create the CI/CD pipeline"
-5. "Add secrets management"
-```
-
-### Ask for Options
-
-When unsure:
-
-```
-You: Should I use Postgres or MongoDB for this?
-
-Claude: For your use case (structured workflow data with relationships), 
-        I recommend Postgres because:
-        - Strong ACID guarantees
-        - JSON support (JSONB) for flexible fields
-        - Better tooling for migrations
-        - Your team already knows SQL
-        
-        MongoDB would be better if you had truly schema-less data.
-        Want to proceed with Postgres?
-```
-
-### Request Explanations
-
-For learning:
-
-```
-You: Why did you use a circuit breaker here?
-
-Claude: Circuit breaker prevents cascading failures:
-        - After 5 failed calls to external service
-        - Opens circuit (rejects new requests)
-        - Waits 60s for service to recover
-        - Tests with limited requests (HALF_OPEN)
-        - Closes if recovery confirmed
-        
-        Without it, failed service could overwhelm your system.
-```
+- **Authentication** - JWT-based user authentication
+- **Authorization** - Role-based access control
+- **Encryption** - Data at rest and in transit
+- **Audit Logging** - Comprehensive security event tracking
 
 ---
 
-## 📦 What's Included
+## � API Documentation
 
+### Core Endpoints
+
+```bash
+# Process conveyancing case
+POST /api/cases/process
+Content-Type: application/json
+
+# Search case memories
+GET /api/memories/search/{case_id}?query=...
+
+# Get jurisdiction requirements
+GET /api/jurisdictions/{jurisdiction}/requirements
+
+# System health check
+GET /api/health
 ```
-omni-stack-agentic-architect/
-├── SKILL.md              # Complete skill definition
-├── README.md             # This file (user guide)
-├── skill.json            # Metadata for Claude
-├── examples/             # Example use cases
-│   ├── multi-agent.md
-│   ├── full-stack.md
-│   └── refactoring.md
-└── reference/            # Reference documentation
-    ├── architecture-patterns.md
-    ├── tech-stack-guide.md
-    └── best-practices.md
+
+### Memory API Integration
+
+```python
+# Add case memory
+memory_client.add(
+    user_id="case_12345",
+    messages=[{"role": "system", "content": "Memory content"}],
+    metadata={"category": "legal_knowledge", "jurisdiction": "texas"}
+)
+
+# Search memories
+memory_client.search(
+    query="purchase agreement texas",
+    filters={"category": "document_templates", "jurisdiction": "texas"}
+)
 ```
-
----
-
-## 🚦 Quick Reference
-
-| Task | Command Example |
-|------|----------------|
-| **Multi-agent system** | "Build a deployment automation system with MCP integration" |
-| **Full-stack app** | "Create a workflow dashboard with React, FastAPI, Postgres" |
-| **Refactor code** | "Add error handling, logging, and CI/CD to this system" |
-| **Check plan** | "Show me the deployment plan without executing it" |
-| **Estimate costs** | "What will this cost to run on GCP?" |
-| **Continue work** | "Now add metrics collection to the executor" |
-
----
-
-## 📚 Learn More
-
-- **Detailed examples**: See `examples/` directory
-- **Architecture patterns**: See `reference/architecture-patterns.md`
-- **Best practices**: See `reference/best-practices.md`
-- **Tech stack guide**: See `reference/tech-stack-guide.md`
 
 ---
 
 ## 🆘 Troubleshooting
 
-**Issue:** "Claude isn't using the skill"
+### Common Issues
 
-- **Solution:** Be more specific about your task (mention "multi-agent", "full-stack", or "refactor")
+**Memory System Not Connecting**
 
-**Issue:** "Code doesn't match my stack"
+- Check MEM0_API_KEY configuration
+- Verify network connectivity to api.mem0.ai
+- Review authentication token format
 
-- **Solution:** State your exact stack upfront: "Using FastAPI 0.109, Python 3.11, Postgres 15"
+**Document Processing Errors**
 
-**Issue:** "Too much code at once"
+- Ensure document formats are supported (PDF, DOC, DOCX)
+- Check file size limits (max 50MB)
+- Verify OCR dependencies for scanned documents
 
-- **Solution:** Request incremental: "Start with just the database schema" then build up
+**Compliance Validation Failures**
 
-**Issue:** "Want to see plan first"
+- Confirm jurisdiction is supported
+- Check regulatory data updates
+- Review case context completeness
 
-- **Solution:** Request dry-run: "Show me what you'll build before implementing"
+### Debug Mode
+
+```bash
+# Enable debug logging
+LOG_LEVEL=DEBUG python main_memory_enhanced.py
+
+# Memory system diagnostics
+python main_memory_enhanced.py status --verbose
+
+# Test memory connectivity
+python -c "from memory.memory_config import initialize_from_environment; print('OK')"
+```
 
 ---
 
-## 🎉 You're Ready
+## 🤝 Contributing
 
-Start with something simple:
+### Development Setup
 
-```
-You: Create a simple agent that checks GitHub PR status every 5 minutes 
-     and sends Slack notifications. Use MCP for GitHub access.
+1. **Fork Repository**
+2. **Create Feature Branch**: `git checkout -b feature/new-feature`
+3. **Install Dependencies**: `pip install -r requirements_memory_enhanced.txt`
+4. **Run Tests**: `pytest`
+5. **Submit Pull Request**
 
-Claude: [builds complete system with detailed implementation]
-```
+### Code Standards
 
-Then scale up to complex systems:
+- **Python**: Follow PEP 8, use type hints
+- **Documentation**: Comprehensive docstrings
+- **Testing**: 95%+ coverage requirement
+- **Security**: No hardcoded credentials
 
-```
-You: Build a multi-agent deployment pipeline with:
-     - Code validation agent
-     - Test execution agent  
-     - Deployment agent (staging → canary → production)
-     - Monitoring agent with rollback capability
-     Stack: Python, GCP, GitHub, MCP servers for all tool access
-     Include: Error handling, observability, CI/CD, secrets management
+---
 
-Claude: [builds production-grade system with all components]
-```
+## 📄 License
 
-**The skill adapts to your needs. Happy building! 🚀**
+MIT License - see [LICENSE](LICENSE) file for details.
+
+---
+
+## 🎉 Ready to Use
+
+The conveyancing automation system is now ready for production deployment with:
+
+- ✅ **Memory-Enhanced Processing** - Intelligent document analysis
+- ✅ **Automated Compliance** - Real-time regulatory validation  
+- ✅ **Multi-Jurisdiction Support** - State-specific legal rules
+- ✅ **Production Deployment** - Docker containerization
+- ✅ **Enterprise Security** - Data protection and audit trails
+- ✅ **Comprehensive Testing** - Unit, integration, and performance tests
+
+**Start automating your conveyancing workflows today! 🚀**
